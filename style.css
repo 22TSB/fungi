@@ -266,7 +266,7 @@
         justify-content: space-between;
     }
 
-    button[aria-controls="primary-nav"] {
+    [aria-controls="primary-nav"] {
         z-index: 100;
         cursor: pointer;
         background: transparent;
@@ -275,6 +275,8 @@
         img {
             border-radius: 0;
         }
+
+        display: none;
     }
 
     .primary-navigation {
@@ -289,6 +291,7 @@
         }
 
         @media (width < 760px) {
+            display: none;
             position: absolute;
             z-index: 10;
             top: 0;
@@ -310,6 +313,22 @@
                 padding-block-start: 1.5rem;
                 border-top: 2px solid var(--background-accent-light);
             }
+
+            /* & is .primary-navigation aka the parent of this nest */
+            /* [aria-expanded="true"] + & { */
+            /*     display: block; */
+            /* } */
+        }
+    }
+
+    /* + looks for the upper sibbling of second and ~ looks for any upper sibblings of second */
+    @media (width < 760px) {
+        [aria-controls="primary-nav"] {
+            display: block;
+        }
+
+        [aria-expanded="true"] + .primary-navigation {
+            display: block;
         }
     }
 
