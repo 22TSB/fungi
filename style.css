@@ -1,4 +1,4 @@
-@layer reset, utilities, base, layout;
+@layer reset, utilities, base, layout, utilities;
 
 @layer reset {
     *,
@@ -28,6 +28,8 @@
     }
 
     /* https://www.scottohara.me/blog/2019/01/12/lists-and-safari.html */
+    ul,
+    ol,
     [role="list"] {
         list-style: none;
         margin: 0;
@@ -181,9 +183,43 @@
     a:focus-visible {
       color: var(--text-brand-light);
     }
+
+    img {
+        border-radius: var(--border-radius-3);
+    }
 }
 
 @layer layout {
+    /* creating flow */
+    /* selects all siblings besides the first = (> * + *), em is ideal to match the font size instead of a fixed rem value */
+    .flow > * + * {
+        margin-top: var(--flow-spacer, 1em);
+    }
+
+    .grid-flow {
+        display: grid;
+        gap: var(--grid-flow-gap, 1rem);
+    }
+
+    .equal-columns {
+        display: grid;
+        gap: var(--equal-columns-gap, 1rem);
+        align-items: var(--equal-columns-vertical-allignment, stretch);
+
+        @media (width > 760px) {
+            grid-auto-flow: column;
+            grid-auto-columns: 1fr;
+        }
+
+        &[data-gap="large"] {
+            --equal-columns-gap: 2rem;
+        }
+
+        &[data-allignment="centered"] {
+            --equal-columns-vertical-allignment: center;
+        }
+    }
+     
     .section {
         --pading: 3.75rem;
         padding-block: var(--pading);
@@ -218,14 +254,161 @@
     }
 }
 
+@layer components {
+    .site-header {
+        padding-block: 1rem;
+    }
+
+    .site-header__inner {
+        display: flex;
+        gap: .5rem 1rem;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .primary-navigation {
+        ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem 1rem;
+        }
+    }
+
+    .site-footer {
+        text-align: center;
+        padding-block: 2rem;
+        display: grid;
+        gap: 2rem;
+        background-color: var(--background-dark);
+
+        a {
+            color: var(--text-main);
+        }
+
+        a:hover,
+        a:focus-visible {
+            color: var(--text-brand-light); 
+        }
+    }
+
+    .site-footer__title {
+        font-size: var(--font-size-lg);
+        font-family: var(--ff-heading);
+        font-weight: 700;
+    }
+
+    .hero {
+        text-align: center;
+        font-size: var(--font-size-md);
+        color: var(--text-high-contrast);
+        background-image: url(./assets/hero.webp);
+        background-size: cover;
+        background-position: center;
+    }
+
+    .hero__title {
+        font-size: var(--font-size-heading-lg);
+
+        span {
+            font-size: var(--font-size-heading-xl);
+            color: var(--text-brand);
+            display: block;
+        }
+    }
+
+    .card {
+        display: grid;
+        gap: var(--card-gap, 1rem);
+
+        padding: 1rem;
+        background-color: var(--background-light);
+        border-radius: var(--border-radius-3);
+
+        img {
+            border-radius: var(--border-radius-2);
+        }
+    }
+
+    .card__title {
+        font-size: var(--card-title-fs, var(--font-size-heading-sm));
+        color: var(--card-title-color, var(--text-brand));
+    }
+
+    .button {
+        text-decoration: none;
+        cursor: pointer;
+        display: inline-flex;
+        padding: .5rem 1rem ;
+        background-color: var(--background-accent-main);
+        font-family: var(--ff-heading);
+        font-weight: 700;
+        font-size: var(--font-size-md);
+        border-radius: var(--border-radius-2);
+    }
+
+    button:hover,
+    button:focus-visible {
+        color: var(--text-high-contrast); 
+        background-color: var(--background-accent-light);
+    }
+}
+
 @layer utilities {
-  .visually-hidden {
-    clip: rect(0 0 0 0);
-    clip-path: inset(50%);
-    height: 1px;
-    overflow: hidden;
-    position: absolute;
-    white-space: nowrap;
-    width: 1px;
-  }
+    .text-center {
+        text-align: center;
+    }
+    .text-brand {
+        color: var(--text-brand);
+    }
+    .text-high-contrast {
+        color: var(--text-high-contrast);
+    }
+
+    .section-title {
+        font-size: var(--font-size-heading-regular);
+    }
+
+    .background-base {
+        background-color: var(--background-base);
+    }
+    .background-light {
+        background-color: var(--background-light);
+    }
+    .background-extra-light {
+        background-color: var(--background-extra-light);
+    }
+    .background-dark {
+        background-color: var(--background-dark);
+    }
+    .background-extra-dark {
+        background-color: var(--background-extra-dark);
+    }
+
+    .background-accent {
+        background-color: var(--background-accent-dark);
+    }
+
+    .font-size-sm {
+        font-size: var(--font-size-sm);
+    }
+    .font-size-regular {
+        font-size: var(--font-size-regular);
+    }
+    .font-size-md {
+        font-size: var(--font-size-md);
+    }
+    .font-size-lg {
+        font-size: var(--font-size-lg);
+    }
+
+    /* for a11y */
+    .visually-hidden {
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        height: 1px;
+        overflow: hidden;
+        position: absolute;
+        white-space: nowrap;
+        width: 1px;
+    }
 }
