@@ -204,7 +204,7 @@
     .equal-columns {
         display: grid;
         gap: var(--equal-columns-gap, 1rem);
-        align-items: var(--equal-columns-vertical-allignment, stretch);
+        align-items: var(--equal-columns-vertical-alignment, stretch);
 
         @media (width > 760px) {
             grid-auto-flow: column;
@@ -215,8 +215,8 @@
             --equal-columns-gap: 2rem;
         }
 
-        &[data-allignment="centered"] {
-            --equal-columns-vertical-allignment: center;
+        &[data-alignment="centered"] {
+            --equal-columns-vertical-alignment: center;
         }
     }
      
